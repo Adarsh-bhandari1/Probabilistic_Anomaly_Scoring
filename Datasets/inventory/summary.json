@@ -1,0 +1,92 @@
+{
+  "cicmalmem22": {
+    "files": 1,
+    "size_bytes": 18979873,
+    "csv_data_rows": 58596,
+    "class_counts": {
+      "Benign": 29298,
+      "Spyware-Transponder": 2410,
+      "Spyware-Gator": 2200,
+      "Ransomware-Shade": 2128,
+      "Ransomware-Ako": 2000,
+      "Spyware-180solutions": 2000,
+      "Spyware-CWS": 2000,
+      "Trojan-Refroso": 2000,
+      "Trojan-Scar": 2000,
+      "Ransomware-Conti": 1988,
+      "Trojan-Emotet": 1967,
+      "Ransomware-Maze": 1958,
+      "Trojan-Zeus": 1950,
+      "Ransomware-Pysa": 1717,
+      "Trojan-Reconyc": 1570,
+      "Spyware-TIBS": 1410
+    }
+  },
+  "ciciot23": {
+    "files": 374,
+    "size_bytes": 18709165156,
+    "csv_data_rows": 94044682,
+    "class_counts": {
+      "DDOS-ICMP_FLOOD": 7200501,
+      "DDOS-UDP_FLOOD": 5412231,
+      "DDOS-TCP_FLOOD": 4497649,
+      "DDOS-PSHACK_FLOOD": 4094772,
+      "DDOS-SYN_FLOOD": 4059179,
+      "DDOS-RSTFINFLOOD": 4045279,
+      "DDOS-SYNONYMOUSIP_FLOOD": 3598133,
+      "DOS-UDP_FLOOD": 3318634,
+      "DOS-TCP_FLOOD": 2671430,
+      "DOS-SYN_FLOOD": 2028836,
+      "BENIGN": 1098191,
+      "MIRAI-GREETH_FLOOD": 991834,
+      "MIRAI-UDPPLAIN": 890574,
+      "MIRAI-GREIP_FLOOD": 751646,
+      "DDOS-ICMP_FRAGMENTATION": 452490,
+      "VULNERABILITYSCAN": 373351,
+      "MITM-ARPSPOOFING": 307560,
+      "DDOS-UDP_FRAGMENTATION": 286925,
+      "DDOS-ACK_FRAGMENTATION": 285075,
+      "DNS_SPOOFING": 178898,
+      "RECON-HOSTDISCOVERY": 134378,
+      "RECON-OSSCAN": 98259,
+      "RECON-PORTSCAN": 82284,
+      "DOS-HTTP_FLOOD": 71861,
+      "DDOS-HTTP_FLOOD": 28790,
+      "DDOS-SLOWLORIS": 23426,
+      "DICTIONARYBRUTEFORCE": 13064,
+      "BROWSERHIJACKING": 5859,
+      "COMMANDINJECTION": 5409,
+      "SQLINJECTION": 5245,
+      "XSS": 3846,
+      "BACKDOOR_MALWARE": 3218,
+      "RECON-PINGSWEEP": 2262,
+      "UPLOADING_ATTACK": 1252
+    }
+  },
+  "bodmas": {
+    "files": 3,
+    "size_bytes": 278383000,
+    "csv_data_rows": 191728,
+    "class_counts": {
+      "benign": 77142,
+      "malware": 57293
+    },
+    "malware_category_counts": {
+      "trojan": 29972,
+      "worm": 16697,
+      "backdoor": 7331,
+      "downloader": 1031,
+      "ransomware": 821,
+      "dropper": 715,
+      "informationstealer": 448,
+      "virus": 192,
+      "pua": 29,
+      "cryptominer": 20,
+      "p2p-worm": 16,
+      "exploit": 12,
+      "trojan-gamethief": 6,
+      "rootkit": 3
+    },
+    "malware_families": 581
+  }
+}

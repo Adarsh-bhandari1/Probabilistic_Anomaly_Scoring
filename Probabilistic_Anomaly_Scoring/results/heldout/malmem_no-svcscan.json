@@ -1,0 +1,4229 @@
+{
+  "data": {
+    "duplicates_dropped": 569,
+    "malware_binaries": 2887,
+    "features": 55,
+    "clean_rows": 29231,
+    "malware_rows": 28796,
+    "clean_cal": 5846,
+    "clean_test": 5847,
+    "clean_train": 17538,
+    "malware_fit": 14429,
+    "malware_test": 14367,
+    "dropped_features": [
+      "svcscan.nservices",
+      "svcscan.kernel_drivers",
+      "svcscan.fs_drivers",
+      "svcscan.process_services",
+      "svcscan.shared_process_services",
+      "svcscan.interactive_process_services",
+      "svcscan.nactive"
+    ]
+  },
+  "baselines": {
+    "always_clean": {
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "caught": 0,
+      "recall": 0.0,
+      "precision_20to1": 0.0,
+      "f1_20to1": 0.0,
+      "accuracy_20to1": 0.9523809523809523,
+      "roc_auc": 0.5,
+      "pr_auc_20to1": 0.047619047619047616
+    },
+    "best_stump": {
+      "feature": "handles.nmutant",
+      "rule": "malware if handles.nmutant at or below 294.5",
+      "fit_balanced_accuracy": 0.9870072214348992,
+      "test": {
+        "roc_auc": 0.9875378567474925,
+        "pr_auc_20to1": 0.7330097145571778,
+        "false_alarms": 103,
+        "false_alarm_rate": 0.017615871387036085,
+        "caught": 14262,
+        "recall": 0.9926915848820212,
+        "precision_20to1": 0.7380557123154817,
+        "f1_20to1": 0.8466420210229888,
+        "accuracy_20to1": 0.9828749598638714,
+        "recall_by_family": {
+          "Ransomware-Ako": {
+            "recall": 0.989805375347544,
+            "n": 1079
+          },
+          "Ransomware-Conti": {
+            "recall": 1.0,
+            "n": 991
+          },
+          "Ransomware-Maze": {
+            "recall": 0.9965675057208238,
+            "n": 874
+          },
+          "Ransomware-Pysa": {
+            "recall": 0.9891826923076923,
+            "n": 832
+          },
+          "Ransomware-Shade": {
+            "recall": 1.0,
+            "n": 1053
+          },
+          "Spyware-180solutions": {
+            "recall": 0.9959141981613892,
+            "n": 979
+          },
+          "Spyware-CWS": {
+            "recall": 0.9657089898053753,
+            "n": 1079
+          },
+          "Spyware-Gator": {
+            "recall": 1.0,
+            "n": 968
+          },
+          "Spyware-TIBS": {
+            "recall": 1.0,
+            "n": 628
+          },
+          "Spyware-Transponder": {
+            "recall": 0.9869888475836431,
+            "n": 1076
+          },
+          "Trojan-Emotet": {
+            "recall": 0.997948717948718,
+            "n": 975
+          },
+          "Trojan-Reconyc": {
+            "recall": 0.9881578947368421,
+            "n": 760
+          },
+          "Trojan-Refroso": {
+            "recall": 0.9972196478220574,
+            "n": 1079
+          },
+          "Trojan-Scar": {
+            "recall": 0.9896128423040604,
+            "n": 1059
+          },
+          "Trojan-Zeus": {
+            "recall": 0.9978609625668449,
+            "n": 935
+          }
+        }
+      },
+      "paper_malware": {
+        "roc_auc": 0.9905090041971923,
+        "pr_auc_20to1": 0.7382631070370562,
+        "false_alarms": 103,
+        "false_alarm_rate": 0.017615871387036085,
+        "caught": 1462,
+        "recall": 0.9986338797814208,
+        "precision_20to1": 0.7392079005519989,
+        "f1_20to1": 0.849557263552142,
+        "accuracy_20to1": 0.9831579262876523,
+        "recall_by_family": {
+          "Ransomware-Ako": {
+            "recall": 0.9935483870967742,
+            "n": 310
+          },
+          "Ransomware-Conti": {
+            "recall": 1.0,
+            "n": 1154
+          }
+        }
+      }
+    },
+    "distance_from_mean": {
+      "test": {
+        "roc_auc": 0.9651070036088466,
+        "pr_auc_20to1": 0.5006427398376598,
+        "paper_mean_plus_3std": {
+          "false_alarms": 61,
+          "false_alarm_rate": 0.01043270053018642,
+          "caught": 2874,
+          "recall": 0.20004176237210272,
+          "precision_20to1": 0.4894637419798627,
+          "f1_20to1": 0.2840098851855287,
+          "accuracy_20to1": 0.9519708453223035
+        },
+        "train_99th_percentile": {
+          "false_alarms": 58,
+          "false_alarm_rate": 0.009919616897554301,
+          "caught": 2859,
+          "recall": 0.19899770306953435,
+          "precision_20to1": 0.5007616762575298,
+          "f1_20to1": 0.28481339816074713,
+          "accuracy_20to1": 0.9524097792913546
+        },
+        "conformal_1pct": {
+          "false_alarms": 50,
+          "false_alarm_rate": 0.008551393877201984,
+          "caught": 2842,
+          "recall": 0.19781443585995684,
+          "precision_20to1": 0.5363116667237927,
+          "f1_20to1": 0.2890244317010303,
+          "accuracy_20to1": 0.9536565027769484
+        },
+        "conformal_5pct": {
+          "false_alarms": 301,
+          "false_alarm_rate": 0.05147939114075594,
+          "caught": 11906,
+          "recall": 0.8287046704252802,
+          "precision_20to1": 0.4459495334774914,
+          "f1_20to1": 0.5798599495223747,
+          "accuracy_20to1": 0.9428150879814362
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": 0.4439295644114921,
+            "n": 1079
+          },
+          "Ransomware-Conti": {
+            "recall": 0.11200807265388496,
+            "n": 991
+          },
+          "Ransomware-Maze": {
+            "recall": 0.1853546910755149,
+            "n": 874
+          },
+          "Ransomware-Pysa": {
+            "recall": 0.28846153846153844,
+            "n": 832
+          },
+          "Ransomware-Shade": {
+            "recall": 0.17473884140550808,
+            "n": 1053
+          },
+          "Spyware-180solutions": {
+            "recall": 0.1481103166496425,
+            "n": 979
+          },
+          "Spyware-CWS": {
+            "recall": 0.3456904541241891,
+            "n": 1079
+          },
+          "Spyware-Gator": {
+            "recall": 0.07954545454545454,
+            "n": 968
+          },
+          "Spyware-TIBS": {
+            "recall": 0.41878980891719747,
+            "n": 628
+          },
+          "Spyware-Transponder": {
+            "recall": 0.37174721189591076,
+            "n": 1076
+          },
+          "Trojan-Emotet": {
+            "recall": 0.11897435897435897,
+            "n": 975
+          },
+          "Trojan-Reconyc": {
+            "recall": 0.042105263157894736,
+            "n": 760
+          },
+          "Trojan-Refroso": {
+            "recall": 0.05282669138090825,
+            "n": 1079
+          },
+          "Trojan-Scar": {
+            "recall": 0.04815864022662889,
+            "n": 1059
+          },
+          "Trojan-Zeus": {
+            "recall": 0.1625668449197861,
+            "n": 935
+          }
+        }
+      },
+      "paper_malware": {
+        "roc_auc": 0.9648134674640492,
+        "pr_auc_20to1": 0.48134516932725624,
+        "paper_mean_plus_3std": {
+          "false_alarms": 61,
+          "false_alarm_rate": 0.01043270053018642,
+          "caught": 256,
+          "recall": 0.17486338797814208,
+          "precision_20to1": 0.4559464280492441,
+          "f1_20to1": 0.2527809020072752,
+          "accuracy_20to1": 0.9507718751130673
+        },
+        "train_99th_percentile": {
+          "false_alarms": 58,
+          "false_alarm_rate": 0.009919616897554301,
+          "caught": 255,
+          "recall": 0.17418032786885246,
+          "precision_20to1": 0.4675069962138137,
+          "f1_20to1": 0.2538012481325377,
+          "accuracy_20to1": 0.9512279995198936
+        },
+        "conformal_1pct": {
+          "false_alarms": 50,
+          "false_alarm_rate": 0.008551393877201984,
+          "caught": 251,
+          "recall": 0.17144808743169399,
+          "precision_20to1": 0.500613488143152,
+          "f1_20to1": 0.2554207179937006,
+          "accuracy_20to1": 0.9524009623756025
+        },
+        "conformal_5pct": {
+          "false_alarms": 301,
+          "false_alarm_rate": 0.05147939114075594,
+          "caught": 1234,
+          "recall": 0.842896174863388,
+          "precision_20to1": 0.4501486666419606,
+          "f1_20to1": 0.5868761500809769,
+          "accuracy_20to1": 0.9434908739070603
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": 0.33225806451612905,
+            "n": 310
+          },
+          "Ransomware-Conti": {
+            "recall": 0.12824956672443674,
+            "n": 1154
+          }
+        }
+      }
+    }
+  },
+  "runs": {
+    "autoencoder": {
+      "42": {
+        "test": {
+          "roc_auc": 0.9979011556958538,
+          "pr_auc_20to1": 0.9388201080539962,
+          "paper_mean_plus_3std": {
+            "false_alarms": 3,
+            "false_alarm_rate": 0.000513083632632119,
+            "caught": 3875,
+            "recall": 0.26971531983016633,
+            "precision_20to1": 0.9633481574266411,
+            "f1_20to1": 0.42143776241945047,
+            "accuracy_20to1": 0.9647358879608343
+          },
+          "train_99th_percentile": {
+            "false_alarms": 61,
+            "false_alarm_rate": 0.01043270053018642,
+            "caught": 14356,
+            "recall": 0.9992343565114499,
+            "precision_20to1": 0.8272572066390038,
+            "f1_20to1": 0.9051493466737606,
+            "accuracy_20to1": 0.9900276355194153
+          },
+          "conformal_1pct": {
+            "false_alarms": 45,
+            "false_alarm_rate": 0.007696254489481785,
+            "caught": 14348,
+            "recall": 0.9986775248834133,
+            "precision_20to1": 0.866454328811931,
+            "f1_20to1": 0.9278791339153872,
+            "accuracy_20to1": 0.9926072588139893
+          },
+          "conformal_5pct": {
+            "false_alarms": 275,
+            "false_alarm_rate": 0.04703266632461091,
+            "caught": 14364,
+            "recall": 0.9997911881394863,
+            "precision_20to1": 0.5152382253657205,
+            "f1_20to1": 0.6800272429318136,
+            "accuracy_20to1": 0.9551970410308223
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9959636730575177,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 1.0,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 1.0,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 1.0,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9948347107438017,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.9920382165605095,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9972118959107806,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 1.0,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.9986842105263158,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.9990557129367328,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 1.0,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9979137869964608,
+          "pr_auc_20to1": 0.9363367771089323,
+          "paper_mean_plus_3std": {
+            "false_alarms": 3,
+            "false_alarm_rate": 0.000513083632632119,
+            "caught": 349,
+            "recall": 0.2383879781420765,
+            "precision_20to1": 0.9587303958809327,
+            "f1_20to1": 0.3818332516096112,
+            "accuracy_20to1": 0.9632441097852111
+          },
+          "train_99th_percentile": {
+            "false_alarms": 61,
+            "false_alarm_rate": 0.01043270053018642,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8273666336493561,
+            "f1_20to1": 0.9055288833823757,
+            "accuracy_20to1": 0.9900640947331558
+          },
+          "conformal_1pct": {
+            "false_alarms": 45,
+            "false_alarm_rate": 0.007696254489481785,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8666073810582481,
+            "f1_20to1": 0.9285373987613148,
+            "accuracy_20to1": 0.9926702338195411
+          },
+          "conformal_5pct": {
+            "false_alarms": 275,
+            "false_alarm_rate": 0.04703266632461091,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5152903851238213,
+            "f1_20to1": 0.6801209724322438,
+            "accuracy_20to1": 0.9552069844527515
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 88.0
+      },
+      "1": {
+        "test": {
+          "roc_auc": 0.9992232736859473,
+          "pr_auc_20to1": 0.9737621489720043,
+          "paper_mean_plus_3std": {
+            "false_alarms": 6,
+            "false_alarm_rate": 0.001026167265264238,
+            "caught": 11046,
+            "recall": 0.7688452704113594,
+            "precision_20to1": 0.9740003023978193,
+            "f1_20to1": 0.859348111572233,
+            "accuracy_20to1": 0.9880153297669558
+          },
+          "train_99th_percentile": {
+            "false_alarms": 66,
+            "false_alarm_rate": 0.011287839917906618,
+            "caught": 14362,
+            "recall": 0.9996519802324773,
+            "precision_20to1": 0.8157702129261845,
+            "f1_20to1": 0.8983985233181063,
+            "accuracy_20to1": 0.9892331038987783
+          },
+          "conformal_1pct": {
+            "false_alarms": 50,
+            "false_alarm_rate": 0.008551393877201984,
+            "caught": 14362,
+            "recall": 0.9996519802324773,
+            "precision_20to1": 0.8539072177521919,
+            "f1_20to1": 0.9210496671364946,
+            "accuracy_20to1": 0.9918392429851637
+          },
+          "conformal_5pct": {
+            "false_alarms": 259,
+            "false_alarm_rate": 0.04429622028390628,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5302439466763399,
+            "f1_20to1": 0.6930188455612184,
+            "accuracy_20to1": 0.9578131235391368
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9989909182643795,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 1.0,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 1.0,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 1.0,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9979338842975206,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 1.0,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9981412639405205,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 1.0,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 1.0,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 1.0,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 1.0,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9992617997553274,
+          "pr_auc_20to1": 0.9733499021662191,
+          "paper_mean_plus_3std": {
+            "false_alarms": 6,
+            "false_alarm_rate": 0.001026167265264238,
+            "caught": 1157,
+            "recall": 0.7903005464480874,
+            "precision_20to1": 0.9746882824815338,
+            "f1_20to1": 0.8728629548651036,
+            "accuracy_20to1": 0.9890370095782287
+          },
+          "train_99th_percentile": {
+            "false_alarms": 66,
+            "false_alarm_rate": 0.011287839917906618,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8158225198827962,
+            "f1_20to1": 0.8985707699400646,
+            "accuracy_20to1": 0.9892496762686603
+          },
+          "conformal_1pct": {
+            "false_alarms": 50,
+            "false_alarm_rate": 0.008551393877201984,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8539506353147364,
+            "f1_20to1": 0.9212226248621396,
+            "accuracy_20to1": 0.9918558153550457
+          },
+          "conformal_5pct": {
+            "false_alarms": 259,
+            "false_alarm_rate": 0.04429622028390628,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5302439466763399,
+            "f1_20to1": 0.6930188455612184,
+            "accuracy_20to1": 0.9578131235391368
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 85.7
+      },
+      "2": {
+        "test": {
+          "roc_auc": 0.9992587482509283,
+          "pr_auc_20to1": 0.9755111676201552,
+          "paper_mean_plus_3std": {
+            "false_alarms": 6,
+            "false_alarm_rate": 0.001026167265264238,
+            "caught": 11148,
+            "recall": 0.7759448736688244,
+            "precision_20to1": 0.9742320599662848,
+            "f1_20to1": 0.863855942981207,
+            "accuracy_20to1": 0.9883534061125494
+          },
+          "train_99th_percentile": {
+            "false_alarms": 64,
+            "false_alarm_rate": 0.01094578416281854,
+            "caught": 14366,
+            "recall": 0.9999303960464955,
+            "precision_20to1": 0.820391034623845,
+            "f1_20to1": 0.9013066795157428,
+            "accuracy_20to1": 0.9895721291804822
+          },
+          "conformal_1pct": {
+            "false_alarms": 55,
+            "false_alarm_rate": 0.009406533264922183,
+            "caught": 14366,
+            "recall": 0.9999303960464955,
+            "precision_20to1": 0.8416489931203779,
+            "f1_20to1": 0.9139876520921831,
+            "accuracy_20to1": 0.9910380824165739
+          },
+          "conformal_5pct": {
+            "false_alarms": 279,
+            "false_alarm_rate": 0.04771677783478707,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.511682856392754,
+            "f1_20to1": 0.6769711705453283,
+            "accuracy_20to1": 0.9545554496811551
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 1.0,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.9990503323836657,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 1.0,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 1.0,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 1.0,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 1.0,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 1.0,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 1.0,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 1.0,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 1.0,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9992216128769973,
+          "pr_auc_20to1": 0.9729356421101827,
+          "paper_mean_plus_3std": {
+            "false_alarms": 6,
+            "false_alarm_rate": 0.001026167265264238,
+            "caught": 1077,
+            "recall": 0.735655737704918,
+            "precision_20to1": 0.9728591470375175,
+            "f1_20to1": 0.8377912535479665,
+            "accuracy_20to1": 0.9864348758285538
+          },
+          "train_99th_percentile": {
+            "false_alarms": 64,
+            "false_alarm_rate": 0.01094578416281854,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8204012908657219,
+            "f1_20to1": 0.9013411438261137,
+            "accuracy_20to1": 0.9895754436544585
+          },
+          "conformal_1pct": {
+            "false_alarms": 55,
+            "false_alarm_rate": 0.009406533264922183,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8416582697567295,
+            "f1_20to1": 0.9140221979052681,
+            "accuracy_20to1": 0.9910413968905503
+          },
+          "conformal_5pct": {
+            "false_alarms": 279,
+            "false_alarm_rate": 0.04771677783478707,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.511682856392754,
+            "f1_20to1": 0.6769711705453283,
+            "accuracy_20to1": 0.9545554496811551
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 77.5
+      },
+      "3": {
+        "test": {
+          "roc_auc": 0.9982674603398233,
+          "pr_auc_20to1": 0.9518226704882786,
+          "paper_mean_plus_3std": {
+            "false_alarms": 24,
+            "false_alarm_rate": 0.004104669061056952,
+            "caught": 13557,
+            "recall": 0.9436207976613071,
+            "precision_20to1": 0.9199646617826978,
+            "f1_20to1": 0.931642585610856,
+            "accuracy_20to1": 0.9934060674495317
+          },
+          "train_99th_percentile": {
+            "false_alarms": 59,
+            "false_alarm_rate": 0.01009064477509834,
+            "caught": 14348,
+            "recall": 0.9986775248834133,
+            "precision_20to1": 0.8318912903634991,
+            "f1_20to1": 0.9076863190420171,
+            "accuracy_20to1": 0.9903268871134021
+          },
+          "conformal_1pct": {
+            "false_alarms": 51,
+            "false_alarm_rate": 0.008722421754746024,
+            "caught": 14292,
+            "recall": 0.994779703487158,
+            "precision_20to1": 0.8508003448270807,
+            "f1_20to1": 0.9171738885310591,
+            "accuracy_20to1": 0.9914443461139161
+          },
+          "conformal_5pct": {
+            "false_alarms": 256,
+            "false_alarm_rate": 0.04378313665127416,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5331448892130939,
+            "f1_20to1": 0.6954918520280718,
+            "accuracy_20to1": 0.9583017746178342
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.9935125115848007,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9969727547931383,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.9988558352402745,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 1.0,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.9990503323836657,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.992849846782431,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.9962928637627433,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9617768595041323,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.9968152866242038,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9934944237918215,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 1.0,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 1.0,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.9981464318813716,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.9981114258734656,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.9978609625668449,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9983064268164236,
+          "pr_auc_20to1": 0.9509503392676613,
+          "paper_mean_plus_3std": {
+            "false_alarms": 24,
+            "false_alarm_rate": 0.004104669061056952,
+            "caught": 1411,
+            "recall": 0.9637978142076503,
+            "precision_20to1": 0.9215086793158415,
+            "f1_20to1": 0.9421789549327936,
+            "accuracy_20to1": 0.9943668777612623
+          },
+          "train_99th_percentile": {
+            "false_alarms": 59,
+            "false_alarm_rate": 0.01009064477509834,
+            "caught": 1463,
+            "recall": 0.9993169398907104,
+            "precision_20to1": 0.8319807821308598,
+            "f1_20to1": 0.9080036296109122,
+            "accuracy_20to1": 0.9903573354470829
+          },
+          "conformal_1pct": {
+            "false_alarms": 51,
+            "false_alarm_rate": 0.008722421754746024,
+            "caught": 1459,
+            "recall": 0.9965846994535519,
+            "precision_20to1": 0.8510303167790514,
+            "f1_20to1": 0.918074149670516,
+            "accuracy_20to1": 0.9915302983027919
+          },
+          "conformal_5pct": {
+            "false_alarms": 256,
+            "false_alarm_rate": 0.04378313665127416,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5331448892130939,
+            "f1_20to1": 0.6954918520280718,
+            "accuracy_20to1": 0.9583017746178342
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9956672443674177,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 63.0
+      },
+      "4": {
+        "test": {
+          "roc_auc": 0.9980168884880501,
+          "pr_auc_20to1": 0.9563858028790986,
+          "paper_mean_plus_3std": {
+            "false_alarms": 2,
+            "false_alarm_rate": 0.0003420557550880794,
+            "caught": 5500,
+            "recall": 0.3828217442750748,
+            "precision_20to1": 0.9824435022811716,
+            "f1_20to1": 0.5509562865438351,
+            "accuracy_20to1": 0.9702847918653958
+          },
+          "train_99th_percentile": {
+            "false_alarms": 68,
+            "false_alarm_rate": 0.011629895672994698,
+            "caught": 14067,
+            "recall": 0.9791188139486323,
+            "precision_20to1": 0.8080426652544886,
+            "f1_20to1": 0.8853926018779702,
+            "accuracy_20to1": 0.9879295666899399
+          },
+          "conformal_1pct": {
+            "false_alarms": 52,
+            "false_alarm_rate": 0.008893449632290064,
+            "caught": 13802,
+            "recall": 0.9606737662699242,
+            "precision_20to1": 0.8437748681347794,
+            "f1_20to1": 0.8984377443610253,
+            "accuracy_20to1": 0.9896573701725773
+          },
+          "conformal_5pct": {
+            "false_alarms": 258,
+            "false_alarm_rate": 0.044125192406362236,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5312074134641592,
+            "f1_20to1": 0.6938412246351016,
+            "accuracy_20to1": 0.957976007232036
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.963855421686747,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9576185671039354,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.9691075514874142,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.9711538461538461,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.9629629629629629,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.9744637385086823,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.9721964782205746,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9421487603305785,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.9729299363057324,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9656133828996283,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.9764102564102564,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.9473684210526315,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.9684893419833179,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.9102927289896129,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.960427807486631,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9977449787430106,
+          "pr_auc_20to1": 0.9489461978676141,
+          "paper_mean_plus_3std": {
+            "false_alarms": 2,
+            "false_alarm_rate": 0.0003420557550880794,
+            "caught": 463,
+            "recall": 0.3162568306010929,
+            "precision_20to1": 0.9788264976836059,
+            "f1_20to1": 0.47805505499910866,
+            "accuracy_20to1": 0.9671150340713967
+          },
+          "train_99th_percentile": {
+            "false_alarms": 68,
+            "false_alarm_rate": 0.011629895672994698,
+            "caught": 1438,
+            "recall": 0.98224043715847,
+            "precision_20to1": 0.8085359148058674,
+            "f1_20to1": 0.8869635446616109,
+            "accuracy_20to1": 0.9880782154142178
+          },
+          "conformal_1pct": {
+            "false_alarms": 52,
+            "false_alarm_rate": 0.008893449632290064,
+            "caught": 1402,
+            "recall": 0.9576502732240437,
+            "precision_20to1": 0.8433588949197196,
+            "f1_20to1": 0.8968781396912111,
+            "accuracy_20to1": 0.9895133943132496
+          },
+          "conformal_5pct": {
+            "false_alarms": 258,
+            "false_alarm_rate": 0.044125192406362236,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5312074134641592,
+            "f1_20to1": 0.6938412246351016,
+            "accuracy_20to1": 0.957976007232036
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.9483870967741935,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9601386481802426,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 48.8
+      }
+    },
+    "isolation_forest": {
+      "42": {
+        "test": {
+          "roc_auc": 0.969740035364332,
+          "pr_auc_20to1": 0.43869513461814535,
+          "paper_mean_plus_3std": {
+            "false_alarms": 45,
+            "false_alarm_rate": 0.007696254489481785,
+            "caught": 1231,
+            "recall": 0.0856824667641122,
+            "precision_20to1": 0.35759501076040656,
+            "f1_20to1": 0.13824127855806131,
+            "accuracy_20to1": 0.9491313036654513
+          },
+          "train_99th_percentile": {
+            "false_alarms": 58,
+            "false_alarm_rate": 0.009919616897554301,
+            "caught": 2129,
+            "recall": 0.14818681701120623,
+            "precision_20to1": 0.4275699068725843,
+            "f1_20to1": 0.22009373376250702,
+            "accuracy_20to1": 0.9499902132885771
+          },
+          "conformal_1pct": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 2352,
+            "recall": 0.1637084986427229,
+            "precision_20to1": 0.43564628932845034,
+            "f1_20to1": 0.23798591884666503,
+            "accuracy_20to1": 0.9500778062137196
+          },
+          "conformal_5pct": {
+            "false_alarms": 278,
+            "false_alarm_rate": 0.04754574995724303,
+            "caught": 11825,
+            "recall": 0.8230667501914108,
+            "precision_20to1": 0.4639657372458078,
+            "f1_20to1": 0.5934190088945939,
+            "accuracy_20to1": 0.9462929405260262
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.21686746987951808,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.11402623612512613,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.15331807780320367,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.23918269230769232,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.13200379867046533,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.14096016343207354,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.19555143651529194,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.0981404958677686,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.4570063694267516,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.2704460966542751,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.1117948717948718,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.06842105263157895,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.12233549582947173,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.08970727101038715,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.13155080213903744,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9691000288784777,
+          "pr_auc_20to1": 0.4239629415693235,
+          "paper_mean_plus_3std": {
+            "false_alarms": 45,
+            "false_alarm_rate": 0.007696254489481785,
+            "caught": 88,
+            "recall": 0.060109289617486336,
+            "precision_20to1": 0.28083941366798104,
+            "f1_20to1": 0.09902403199955659,
+            "accuracy_20to1": 0.9479135333251356
+          },
+          "train_99th_percentile": {
+            "false_alarms": 58,
+            "false_alarm_rate": 0.009919616897554301,
+            "caught": 171,
+            "recall": 0.1168032786885246,
+            "precision_20to1": 0.37057393098862634,
+            "f1_20to1": 0.1776211496004871,
+            "accuracy_20to1": 0.9484957590827351
+          },
+          "conformal_1pct": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 194,
+            "recall": 0.1325136612021858,
+            "precision_20to1": 0.38455655159647933,
+            "f1_20to1": 0.19710668040813623,
+            "accuracy_20to1": 0.9485923377641703
+          },
+          "conformal_5pct": {
+            "false_alarms": 278,
+            "false_alarm_rate": 0.04754574995724303,
+            "caught": 1210,
+            "recall": 0.8265027322404371,
+            "precision_20to1": 0.4650019619171184,
+            "f1_20to1": 0.5951591097736679,
+            "accuracy_20to1": 0.9464565587188369
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.18387096774193548,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.11871750433275563,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 0.8
+      },
+      "1": {
+        "test": {
+          "roc_auc": 0.9613930785481032,
+          "pr_auc_20to1": 0.36885790177322514,
+          "paper_mean_plus_3std": {
+            "false_alarms": 49,
+            "false_alarm_rate": 0.008380365999657944,
+            "caught": 976,
+            "recall": 0.06793345862044964,
+            "precision_20to1": 0.28841485122154026,
+            "f1_20to1": 0.109965546740881,
+            "accuracy_20to1": 0.9476345780298708
+          },
+          "train_99th_percentile": {
+            "false_alarms": 54,
+            "false_alarm_rate": 0.009235505387378143,
+            "caught": 1013,
+            "recall": 0.07050880490011832,
+            "precision_20to1": 0.27626794648033287,
+            "f1_20to1": 0.11234503271049576,
+            "accuracy_20to1": 0.9469427951025027
+          },
+          "conformal_1pct": {
+            "false_alarms": 63,
+            "false_alarm_rate": 0.0107747562852745,
+            "caught": 1046,
+            "recall": 0.07280573536576877,
+            "precision_20to1": 0.25253388108255953,
+            "f1_20to1": 0.11302598261904247,
+            "accuracy_20to1": 0.9455862195076322
+          },
+          "conformal_5pct": {
+            "false_alarms": 286,
+            "false_alarm_rate": 0.048913972977595345,
+            "caught": 12620,
+            "recall": 0.8784018932275354,
+            "precision_20to1": 0.47310320207211237,
+            "f1_20to1": 0.6149806609497303,
+            "accuracy_20to1": 0.9476248777940776
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.12048192771084337,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.04339051463168517,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.06636155606407322,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.12740384615384615,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.06267806267806268,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.06230847803881512,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.09360518999073215,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.026859504132231406,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.27229299363057324,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.15985130111524162,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.03076923076923077,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.018421052631578946,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.025023169601482854,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.016052880075542966,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.025668449197860963,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9608270225915676,
+          "pr_auc_20to1": 0.3555388132280279,
+          "paper_mean_plus_3std": {
+            "false_alarms": 49,
+            "false_alarm_rate": 0.008380365999657944,
+            "caught": 81,
+            "recall": 0.055327868852459015,
+            "precision_20to1": 0.2481791642627286,
+            "f1_20to1": 0.09048373022070845,
+            "accuracy_20to1": 0.9470343118504428
+          },
+          "train_99th_percentile": {
+            "false_alarms": 54,
+            "false_alarm_rate": 0.009235505387378143,
+            "caught": 84,
+            "recall": 0.05737704918032787,
+            "precision_20to1": 0.23700988482184737,
+            "f1_20to1": 0.09238812085013594,
+            "accuracy_20to1": 0.9463174734015601
+          },
+          "conformal_1pct": {
+            "false_alarms": 63,
+            "false_alarm_rate": 0.0107747562852745,
+            "caught": 87,
+            "recall": 0.05942622950819672,
+            "precision_20to1": 0.21615719689002263,
+            "f1_20to1": 0.09322336513570506,
+            "accuracy_20to1": 0.9449491001810812
+          },
+          "conformal_5pct": {
+            "false_alarms": 286,
+            "false_alarm_rate": 0.048913972977595345,
+            "caught": 1308,
+            "recall": 0.8934426229508197,
+            "precision_20to1": 0.4773372239943738,
+            "f1_20to1": 0.6222347408856347,
+            "accuracy_20to1": 0.9483411030189958
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.1,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.04852686308492201,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 0.5
+      },
+      "2": {
+        "test": {
+          "roc_auc": 0.9615752130595825,
+          "pr_auc_20to1": 0.3606820528369774,
+          "paper_mean_plus_3std": {
+            "false_alarms": 47,
+            "false_alarm_rate": 0.008038310244569864,
+            "caught": 749,
+            "recall": 0.05213336117491474,
+            "precision_20to1": 0.24487302693081447,
+            "f1_20to1": 0.08596484430115542,
+            "accuracy_20to1": 0.9472079598230246
+          },
+          "train_99th_percentile": {
+            "false_alarms": 57,
+            "false_alarm_rate": 0.009748589020010261,
+            "caught": 843,
+            "recall": 0.058676132804343285,
+            "precision_20to1": 0.23132905791748137,
+            "f1_20to1": 0.09360863155645764,
+            "accuracy_20to1": 0.9458906834478161
+          },
+          "conformal_1pct": {
+            "false_alarms": 63,
+            "false_alarm_rate": 0.0107747562852745,
+            "caught": 934,
+            "recall": 0.06501009257325815,
+            "precision_20to1": 0.23176072435363854,
+            "f1_20to1": 0.10153819234043351,
+            "accuracy_20to1": 0.9452149984222746
+          },
+          "conformal_5pct": {
+            "false_alarms": 263,
+            "false_alarm_rate": 0.04498033179408244,
+            "caught": 9993,
+            "recall": 0.6955523073710587,
+            "precision_20to1": 0.4360394995828753,
+            "f1_20to1": 0.536038310238733,
+            "accuracy_20to1": 0.9426640795947338
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.1010194624652456,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.035317860746720484,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.06750572082379863,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.09735576923076923,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.039886039886039885,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.05822267620020429,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.08155699721964782,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.02169421487603306,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.2531847133757962,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.1496282527881041,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.03487179487179487,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.018421052631578946,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.025949953660797033,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.016052880075542966,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.031016042780748664,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9608575132172773,
+          "pr_auc_20to1": 0.3516039674510894,
+          "paper_mean_plus_3std": {
+            "false_alarms": 47,
+            "false_alarm_rate": 0.008038310244569864,
+            "caught": 48,
+            "recall": 0.03278688524590164,
+            "precision_20to1": 0.16939479097256424,
+            "f1_20to1": 0.05493996960307822,
+            "accuracy_20to1": 0.9462866990645002
+          },
+          "train_99th_percentile": {
+            "false_alarms": 57,
+            "false_alarm_rate": 0.009748589020010261,
+            "caught": 60,
+            "recall": 0.040983606557377046,
+            "precision_20to1": 0.1736921842972997,
+            "f1_20to1": 0.06631890922578033,
+            "accuracy_20to1": 0.9450481821979605
+          },
+          "conformal_1pct": {
+            "false_alarms": 63,
+            "false_alarm_rate": 0.0107747562852745,
+            "caught": 66,
+            "recall": 0.045081967213114756,
+            "precision_20to1": 0.17300817469476032,
+            "f1_20to1": 0.07152591851203137,
+            "accuracy_20to1": 0.9442660400717916
+          },
+          "conformal_5pct": {
+            "false_alarms": 263,
+            "false_alarm_rate": 0.04498033179408244,
+            "caught": 1015,
+            "recall": 0.6933060109289617,
+            "precision_20to1": 0.4352442127426919,
+            "f1_20to1": 0.5347700484871766,
+            "accuracy_20to1": 0.9425571130974911
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.08387096774193549,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.03466204506065858,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 0.5
+      },
+      "3": {
+        "test": {
+          "roc_auc": 0.9579278504250442,
+          "pr_auc_20to1": 0.364472457230647,
+          "paper_mean_plus_3std": {
+            "false_alarms": 27,
+            "false_alarm_rate": 0.004617752693689072,
+            "caught": 749,
+            "recall": 0.05213336117491474,
+            "precision_20to1": 0.36081343377837255,
+            "f1_20to1": 0.09110334449771874,
+            "accuracy_20to1": 0.9504656336810063
+          },
+          "train_99th_percentile": {
+            "false_alarms": 57,
+            "false_alarm_rate": 0.009748589020010261,
+            "caught": 1165,
+            "recall": 0.0810886058328113,
+            "precision_20to1": 0.2937350300030595,
+            "f1_20to1": 0.12709211367682724,
+            "accuracy_20to1": 0.9469579440682192
+          },
+          "conformal_1pct": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 1458,
+            "recall": 0.1014825642096471,
+            "precision_20to1": 0.323649356799691,
+            "f1_20to1": 0.1545156456605581,
+            "accuracy_20to1": 0.9471146664788113
+          },
+          "conformal_5pct": {
+            "false_alarms": 280,
+            "false_alarm_rate": 0.04788780571233111,
+            "caught": 8723,
+            "recall": 0.6071552864202687,
+            "precision_20to1": 0.3879806142133848,
+            "f1_20to1": 0.4734317811230478,
+            "accuracy_20to1": 0.9356856748654118
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.2242817423540315,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.03834510595358224,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.09725400457665904,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.21394230769230768,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.026590693257359924,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.06537282941777324,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.1927710843373494,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.015495867768595042,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.3105095541401274,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.2611524163568773,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.022564102564102566,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.010526315789473684,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.016682113067655237,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.025495750708215296,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.052406417112299465,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9554107893357109,
+          "pr_auc_20to1": 0.3410941773778893,
+          "paper_mean_plus_3std": {
+            "false_alarms": 27,
+            "false_alarm_rate": 0.004617752693689072,
+            "caught": 46,
+            "recall": 0.031420765027322405,
+            "precision_20to1": 0.2538522088262443,
+            "f1_20to1": 0.055919987774870505,
+            "accuracy_20to1": 0.94947931957874
+          },
+          "train_99th_percentile": {
+            "false_alarms": 57,
+            "false_alarm_rate": 0.009748589020010261,
+            "caught": 82,
+            "recall": 0.056010928961748634,
+            "precision_20to1": 0.2231664846719487,
+            "f1_20to1": 0.08954708732995395,
+            "accuracy_20to1": 0.9457637689791211
+          },
+          "conformal_1pct": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 113,
+            "recall": 0.07718579234972678,
+            "precision_20to1": 0.2668384711100772,
+            "f1_20to1": 0.11973654773583987,
+            "accuracy_20to1": 0.9459576773426246
+          },
+          "conformal_5pct": {
+            "false_alarms": 280,
+            "false_alarm_rate": 0.04788780571233111,
+            "caught": 814,
+            "recall": 0.5560109289617486,
+            "precision_20to1": 0.36730283662623875,
+            "f1_20to1": 0.44237267766236676,
+            "accuracy_20to1": 0.9332502292721488
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.22903225806451613,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.036395147313691506,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 0.5
+      },
+      "4": {
+        "test": {
+          "roc_auc": 0.965842850843656,
+          "pr_auc_20to1": 0.39834213511206384,
+          "paper_mean_plus_3std": {
+            "false_alarms": 42,
+            "false_alarm_rate": 0.007183170856849667,
+            "caught": 832,
+            "recall": 0.05791048931579314,
+            "precision_20to1": 0.2872915960943446,
+            "f1_20to1": 0.09639105677111942,
+            "accuracy_20to1": 0.9482974796275618
+          },
+          "train_99th_percentile": {
+            "false_alarms": 60,
+            "false_alarm_rate": 0.01026167265264238,
+            "caught": 1174,
+            "recall": 0.08171504141435233,
+            "precision_20to1": 0.2847725044387466,
+            "f1_20to1": 0.1269903834779069,
+            "accuracy_20to1": 0.9464991232553097
+          },
+          "conformal_1pct": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 1206,
+            "recall": 0.08394236792649823,
+            "precision_20to1": 0.2835728557892322,
+            "f1_20to1": 0.12953899843365155,
+            "accuracy_20to1": 0.9462794190367565
+          },
+          "conformal_5pct": {
+            "false_alarms": 275,
+            "false_alarm_rate": 0.04703266632461091,
+            "caught": 12205,
+            "recall": 0.8495162525231433,
+            "precision_20to1": 0.47454512828354434,
+            "f1_20to1": 0.608935212334251,
+            "accuracy_20to1": 0.9480410917157582
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.1380908248378128,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.04944500504540868,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.07780320366132723,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.171875,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.04843304843304843,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.06639427987742594,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.11306765523632993,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.024793388429752067,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.34235668789808915,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.17565055762081785,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.041025641025641026,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.017105263157894738,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 0.022242817423540315,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.021718602455146365,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.033155080213903745,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9663697744207715,
+          "pr_auc_20to1": 0.3934408442314514,
+          "paper_mean_plus_3std": {
+            "false_alarms": 42,
+            "false_alarm_rate": 0.007183170856849667,
+            "caught": 50,
+            "recall": 0.03415300546448088,
+            "precision_20to1": 0.19206890434988275,
+            "f1_20to1": 0.05799376678590749,
+            "accuracy_20to1": 0.9471661708727375
+          },
+          "train_99th_percentile": {
+            "false_alarms": 60,
+            "false_alarm_rate": 0.01026167265264238,
+            "caught": 89,
+            "recall": 0.060792349726775954,
+            "precision_20to1": 0.2285205009874042,
+            "f1_20to1": 0.09603650982989964,
+            "accuracy_20to1": 0.9455028046035203
+          },
+          "conformal_1pct": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 95,
+            "recall": 0.06489071038251366,
+            "precision_20to1": 0.23429186042833192,
+            "f1_20to1": 0.1016326935010351,
+            "accuracy_20to1": 0.9453721972489478
+          },
+          "conformal_5pct": {
+            "false_alarms": 275,
+            "false_alarm_rate": 0.04703266632461091,
+            "caught": 1297,
+            "recall": 0.8859289617486339,
+            "precision_20to1": 0.4850200111169674,
+            "f1_20to1": 0.626855241706053,
+            "accuracy_20to1": 0.9497750302503055
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 0.12258064516129032,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.049393414211438474,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 0.6
+      }
+    },
+    "vae": {
+      "42": {
+        "test": {
+          "roc_auc": 0.9984272387328348,
+          "pr_auc_20to1": 0.9545762523784131,
+          "paper_mean_plus_3std": {
+            "false_alarms": 40,
+            "false_alarm_rate": 0.006841115101761587,
+            "caught": 14184,
+            "recall": 0.9872624765086657,
+            "precision_20to1": 0.8782811540136084,
+            "f1_20to1": 0.9295885799675603,
+            "accuracy_20to1": 0.992878103546354
+          },
+          "train_99th_percentile": {
+            "false_alarms": 65,
+            "false_alarm_rate": 0.01111681204036258,
+            "caught": 14298,
+            "recall": 0.9951973272081854,
+            "precision_20to1": 0.8173879992732713,
+            "f1_20to1": 0.8975713752994764,
+            "accuracy_20to1": 0.9891838612571873
+          },
+          "conformal_1pct": {
+            "false_alarms": 42,
+            "false_alarm_rate": 0.007183170856849667,
+            "caught": 14236,
+            "recall": 0.9908818820909028,
+            "precision_20to1": 0.8733735733295426,
+            "f1_20to1": 0.9284243182370716,
+            "accuracy_20to1": 0.9927246888073289
+          },
+          "conformal_5pct": {
+            "false_alarms": 255,
+            "false_alarm_rate": 0.04361210877373012,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5341189366949849,
+            "f1_20to1": 0.6963201143265451,
+            "accuracy_20to1": 0.9584646583107332
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9949545913218971,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.9975961538461539,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.9943019943019943,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.9969356486210419,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9907024793388429,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.8630573248407644,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9934944237918215,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.9938461538461538,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.9973684210526316,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.996222851746931,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.9989304812834224,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9985537396694022,
+          "pr_auc_20to1": 0.9546422070184679,
+          "paper_mean_plus_3std": {
+            "false_alarms": 40,
+            "false_alarm_rate": 0.006841115101761587,
+            "caught": 1462,
+            "recall": 0.9986338797814208,
+            "precision_20to1": 0.8795001478468986,
+            "f1_20to1": 0.9352885704560546,
+            "accuracy_20to1": 0.9934195989402947
+          },
+          "train_99th_percentile": {
+            "false_alarms": 65,
+            "false_alarm_rate": 0.01111681204036258,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8181054988106898,
+            "f1_20to1": 0.899953824842235,
+            "accuracy_20to1": 0.9894125599615594
+          },
+          "conformal_1pct": {
+            "false_alarms": 42,
+            "false_alarm_rate": 0.007183170856849667,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8743831314490803,
+            "f1_20to1": 0.9329822881761608,
+            "accuracy_20to1": 0.9931588848982384
+          },
+          "conformal_5pct": {
+            "false_alarms": 255,
+            "false_alarm_rate": 0.04361210877373012,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5341189366949849,
+            "f1_20to1": 0.6963201143265451,
+            "accuracy_20to1": 0.9584646583107332
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 38.1
+      },
+      "1": {
+        "test": {
+          "roc_auc": 0.9991692642559747,
+          "pr_auc_20to1": 0.9751000603718688,
+          "paper_mean_plus_3std": {
+            "false_alarms": 53,
+            "false_alarm_rate": 0.009064477509834103,
+            "caught": 14275,
+            "recall": 0.9935964362775805,
+            "precision_20to1": 0.8456960485666212,
+            "f1_20to1": 0.9136997915815471,
+            "accuracy_20to1": 0.991062232670519
+          },
+          "train_99th_percentile": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 14292,
+            "recall": 0.994779703487158,
+            "precision_20to1": 0.8242749160873338,
+            "f1_20to1": 0.9015363780655092,
+            "accuracy_20to1": 0.989652625492026
+          },
+          "conformal_1pct": {
+            "false_alarms": 45,
+            "false_alarm_rate": 0.007696254489481785,
+            "caught": 14228,
+            "recall": 0.9903250504628663,
+            "precision_20to1": 0.8654795097899931,
+            "f1_20to1": 0.9237029130810717,
+            "accuracy_20to1": 0.9922095219368204
+          },
+          "conformal_5pct": {
+            "false_alarms": 266,
+            "false_alarm_rate": 0.045493415426714555,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5235963105578938,
+            "f1_20to1": 0.6873163277301046,
+            "accuracy_20to1": 0.9566729376888433
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.992936427850656,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.9975961538461539,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 1.0,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.9989785495403473,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9907024793388429,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.8296178343949044,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9944237918215614,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.9948717948717949,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.9973684210526316,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 1.0,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 1.0,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9992927576703199,
+          "pr_auc_20to1": 0.9763868014749466,
+          "paper_mean_plus_3std": {
+            "false_alarms": 53,
+            "false_alarm_rate": 0.009064477509834103,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8465325032575648,
+            "f1_20to1": 0.9168888191939784,
+            "accuracy_20to1": 0.9913671642763485
+          },
+          "train_99th_percentile": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.825031748271483,
+            "f1_20to1": 0.904128653162208,
+            "accuracy_20to1": 0.9899012110402567
+          },
+          "conformal_1pct": {
+            "false_alarms": 45,
+            "false_alarm_rate": 0.007696254489481785,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8666073810582481,
+            "f1_20to1": 0.9285373987613148,
+            "accuracy_20to1": 0.9926702338195411
+          },
+          "conformal_5pct": {
+            "false_alarms": 266,
+            "false_alarm_rate": 0.045493415426714555,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5235963105578938,
+            "f1_20to1": 0.6873163277301046,
+            "accuracy_20to1": 0.9566729376888433
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 33.7
+      },
+      "2": {
+        "test": {
+          "roc_auc": 0.9986290628183002,
+          "pr_auc_20to1": 0.9568193862310888,
+          "paper_mean_plus_3std": {
+            "false_alarms": 38,
+            "false_alarm_rate": 0.006499059346673508,
+            "caught": 14143,
+            "recall": 0.9844087144149788,
+            "precision_20to1": 0.8833611227307528,
+            "f1_20to1": 0.9311515475808635,
+            "accuracy_20to1": 0.9930679774991195
+          },
+          "train_99th_percentile": {
+            "false_alarms": 54,
+            "false_alarm_rate": 0.009235505387378143,
+            "caught": 14319,
+            "recall": 0.9966590102317812,
+            "precision_20to1": 0.8436474215074307,
+            "f1_20to1": 0.9137921702632437,
+            "accuracy_20to1": 0.9910451858325818
+          },
+          "conformal_1pct": {
+            "false_alarms": 48,
+            "false_alarm_rate": 0.008209338122113904,
+            "caught": 14282,
+            "recall": 0.9940836639521125,
+            "precision_20to1": 0.8582483341533814,
+            "f1_20to1": 0.9211854564609219,
+            "accuracy_20to1": 0.9918998524528492
+          },
+          "conformal_5pct": {
+            "false_alarms": 257,
+            "false_alarm_rate": 0.043954164528818195,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5321743879129881,
+            "f1_20to1": 0.6946655577996911,
+            "accuracy_20to1": 0.9581388909249351
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9959636730575177,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 1.0,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 1.0,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 1.0,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9948347107438017,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.8885350318471338,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9962825278810409,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.997948717948718,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 1.0,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 1.0,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 1.0,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9986988329917449,
+          "pr_auc_20to1": 0.9556272433135372,
+          "paper_mean_plus_3std": {
+            "false_alarms": 38,
+            "false_alarm_rate": 0.006499059346673508,
+            "caught": 1459,
+            "recall": 0.9965846994535519,
+            "precision_20to1": 0.8846217620255401,
+            "f1_20to1": 0.9372714062922567,
+            "accuracy_20to1": 0.99364778631048
+          },
+          "train_99th_percentile": {
+            "false_alarms": 54,
+            "false_alarm_rate": 0.009235505387378143,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8440883499350368,
+            "f1_20to1": 0.9154532644434007,
+            "accuracy_20to1": 0.9912042805834493
+          },
+          "conformal_1pct": {
+            "false_alarms": 48,
+            "false_alarm_rate": 0.008209338122113904,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8589687086822388,
+            "f1_20to1": 0.9241346609767662,
+            "accuracy_20to1": 0.9921815827408439
+          },
+          "conformal_5pct": {
+            "false_alarms": 257,
+            "false_alarm_rate": 0.043954164528818195,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5321743879129881,
+            "f1_20to1": 0.6946655577996911,
+            "accuracy_20to1": 0.9581388909249351
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 33.2
+      },
+      "3": {
+        "test": {
+          "roc_auc": 0.9991373014348426,
+          "pr_auc_20to1": 0.9767903172776564,
+          "paper_mean_plus_3std": {
+            "false_alarms": 55,
+            "false_alarm_rate": 0.009406533264922183,
+            "caught": 14275,
+            "recall": 0.9935964362775805,
+            "precision_20to1": 0.8408002447878694,
+            "f1_20to1": 0.910834756152437,
+            "accuracy_20to1": 0.9907364652847207
+          },
+          "train_99th_percentile": {
+            "false_alarms": 66,
+            "false_alarm_rate": 0.011287839917906618,
+            "caught": 14288,
+            "recall": 0.9945012876731398,
+            "precision_20to1": 0.8149925815346355,
+            "f1_20to1": 0.8958429598162783,
+            "accuracy_20to1": 0.9889878328245241
+          },
+          "conformal_1pct": {
+            "false_alarms": 46,
+            "false_alarm_rate": 0.007867282367025824,
+            "caught": 14202,
+            "recall": 0.9885153476717478,
+            "precision_20to1": 0.8626834772931316,
+            "f1_20to1": 0.9213228163142023,
+            "accuracy_20to1": 0.9919604619205348
+          },
+          "conformal_5pct": {
+            "false_alarms": 247,
+            "false_alarm_rate": 0.0422438857533778,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5420413460647076,
+            "f1_20to1": 0.7030179151136228,
+            "accuracy_20to1": 0.959767727853926
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9949545913218971,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 0.9988558352402745,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 0.9975961538461539,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 0.9962013295346629,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 0.992849846782431,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 0.9981464318813716,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9917355371900827,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.8264331210191083,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9944237918215614,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.9948717948717949,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 0.9960526315789474,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 0.9886685552407932,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 0.9989304812834224,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9993556080788709,
+          "pr_auc_20to1": 0.9800204649597524,
+          "paper_mean_plus_3std": {
+            "false_alarms": 55,
+            "false_alarm_rate": 0.009406533264922183,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8416582697567295,
+            "f1_20to1": 0.9140221979052681,
+            "accuracy_20to1": 0.9910413968905503
+          },
+          "train_99th_percentile": {
+            "false_alarms": 66,
+            "false_alarm_rate": 0.011287839917906618,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8158225198827962,
+            "f1_20to1": 0.8985707699400646,
+            "accuracy_20to1": 0.9892496762686603
+          },
+          "conformal_1pct": {
+            "false_alarms": 46,
+            "false_alarm_rate": 0.007867282367025824,
+            "caught": 1462,
+            "recall": 0.9986338797814208,
+            "precision_20to1": 0.8638854377185531,
+            "f1_20to1": 0.9263853085975434,
+            "accuracy_20to1": 0.9924422967829002
+          },
+          "conformal_5pct": {
+            "false_alarms": 247,
+            "false_alarm_rate": 0.0422438857533778,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5420413460647076,
+            "f1_20to1": 0.7030179151136228,
+            "accuracy_20to1": 0.959767727853926
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9982668977469671,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 31.3
+      },
+      "4": {
+        "test": {
+          "roc_auc": 0.9990957914321282,
+          "pr_auc_20to1": 0.9696676830420594,
+          "paper_mean_plus_3std": {
+            "false_alarms": 40,
+            "false_alarm_rate": 0.006841115101761587,
+            "caught": 14286,
+            "recall": 0.9943620797661307,
+            "precision_20to1": 0.8790450927042078,
+            "f1_20to1": 0.9331544358688065,
+            "accuracy_20to1": 0.9932161798919475
+          },
+          "train_99th_percentile": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 14330,
+            "recall": 0.9974246537203313,
+            "precision_20to1": 0.82465919421936,
+            "f1_20to1": 0.9028513283421163,
+            "accuracy_20to1": 0.9897785755031295
+          },
+          "conformal_1pct": {
+            "false_alarms": 51,
+            "false_alarm_rate": 0.008722421754746024,
+            "caught": 14322,
+            "recall": 0.9968678220922949,
+            "precision_20to1": 0.8510663247227194,
+            "f1_20to1": 0.9182152243300251,
+            "accuracy_20to1": 0.9915437803332082
+          },
+          "conformal_5pct": {
+            "false_alarms": 249,
+            "false_alarm_rate": 0.04258594150846588,
+            "caught": 14367,
+            "recall": 1.0,
+            "precision_20to1": 0.5400387919091161,
+            "f1_20to1": 0.7013314141777618,
+            "accuracy_20to1": 0.9594419604681277
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Ransomware-Conti": {
+              "recall": 0.9969727547931383,
+              "n": 991
+            },
+            "Ransomware-Maze": {
+              "recall": 1.0,
+              "n": 874
+            },
+            "Ransomware-Pysa": {
+              "recall": 1.0,
+              "n": 832
+            },
+            "Ransomware-Shade": {
+              "recall": 1.0,
+              "n": 1053
+            },
+            "Spyware-180solutions": {
+              "recall": 1.0,
+              "n": 979
+            },
+            "Spyware-CWS": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Spyware-Gator": {
+              "recall": 0.9917355371900827,
+              "n": 968
+            },
+            "Spyware-TIBS": {
+              "recall": 0.9633757961783439,
+              "n": 628
+            },
+            "Spyware-Transponder": {
+              "recall": 0.9907063197026023,
+              "n": 1076
+            },
+            "Trojan-Emotet": {
+              "recall": 0.9989743589743589,
+              "n": 975
+            },
+            "Trojan-Reconyc": {
+              "recall": 1.0,
+              "n": 760
+            },
+            "Trojan-Refroso": {
+              "recall": 1.0,
+              "n": 1079
+            },
+            "Trojan-Scar": {
+              "recall": 1.0,
+              "n": 1059
+            },
+            "Trojan-Zeus": {
+              "recall": 1.0,
+              "n": 935
+            }
+          }
+        },
+        "paper_malware": {
+          "roc_auc": 0.9991869166477414,
+          "pr_auc_20to1": 0.9696177043699763,
+          "paper_mean_plus_3std": {
+            "false_alarms": 40,
+            "false_alarm_rate": 0.006841115101761587,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8796449526102001,
+            "f1_20to1": 0.9359692652473187,
+            "accuracy_20to1": 0.9934846522840366
+          },
+          "train_99th_percentile": {
+            "false_alarms": 62,
+            "false_alarm_rate": 0.01060372840773046,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.825031748271483,
+            "f1_20to1": 0.904128653162208,
+            "accuracy_20to1": 0.9899012110402567
+          },
+          "conformal_1pct": {
+            "false_alarms": 51,
+            "false_alarm_rate": 0.008722421754746024,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.8514635211882918,
+            "f1_20to1": 0.9197734780556865,
+            "accuracy_20to1": 0.9916929316621467
+          },
+          "conformal_5pct": {
+            "false_alarms": 249,
+            "false_alarm_rate": 0.04258594150846588,
+            "caught": 1464,
+            "recall": 1.0,
+            "precision_20to1": 0.5400387919091161,
+            "f1_20to1": 0.7013314141777618,
+            "accuracy_20to1": 0.9594419604681277
+          },
+          "recall_by_family_conformal_1pct": {
+            "Ransomware-Ako": {
+              "recall": 1.0,
+              "n": 310
+            },
+            "Ransomware-Conti": {
+              "recall": 1.0,
+              "n": 1154
+            }
+          }
+        },
+        "seconds": 32.9
+      }
+    }
+  },
+  "summary": {
+    "autoencoder": {
+      "test": {
+        "roc_auc": {
+          "mean": 0.9985,
+          "min": 0.9979,
+          "max": 0.9993
+        },
+        "pr_auc_20to1": {
+          "mean": 0.9593,
+          "min": 0.9388,
+          "max": 0.9755
+        },
+        "paper_mean_plus_3std": {
+          "false_alarms": {
+            "mean": 8.2,
+            "min": 2.0,
+            "max": 24.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0014,
+            "min": 0.0003,
+            "max": 0.0041
+          },
+          "caught": {
+            "mean": 9025.2,
+            "min": 3875.0,
+            "max": 13557.0
+          },
+          "recall": {
+            "mean": 0.6282,
+            "min": 0.2697,
+            "max": 0.9436
+          },
+          "precision_20to1": {
+            "mean": 0.9628,
+            "min": 0.92,
+            "max": 0.9824
+          },
+          "f1_20to1": {
+            "mean": 0.7254,
+            "min": 0.4214,
+            "max": 0.9316
+          },
+          "accuracy_20to1": {
+            "mean": 0.981,
+            "min": 0.9647,
+            "max": 0.9934
+          }
+        },
+        "train_99th_percentile": {
+          "false_alarms": {
+            "mean": 63.6,
+            "min": 59.0,
+            "max": 68.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0109,
+            "min": 0.0101,
+            "max": 0.0116
+          },
+          "caught": {
+            "mean": 14299.8,
+            "min": 14067.0,
+            "max": 14366.0
+          },
+          "recall": {
+            "mean": 0.9953,
+            "min": 0.9791,
+            "max": 0.9999
+          },
+          "precision_20to1": {
+            "mean": 0.8207,
+            "min": 0.808,
+            "max": 0.8319
+          },
+          "f1_20to1": {
+            "mean": 0.8996,
+            "min": 0.8854,
+            "max": 0.9077
+          },
+          "accuracy_20to1": {
+            "mean": 0.9894,
+            "min": 0.9879,
+            "max": 0.9903
+          }
+        },
+        "conformal_1pct": {
+          "false_alarms": {
+            "mean": 50.6,
+            "min": 45.0,
+            "max": 55.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0087,
+            "min": 0.0077,
+            "max": 0.0094
+          },
+          "caught": {
+            "mean": 14234.0,
+            "min": 13802.0,
+            "max": 14366.0
+          },
+          "recall": {
+            "mean": 0.9907,
+            "min": 0.9607,
+            "max": 0.9999
+          },
+          "precision_20to1": {
+            "mean": 0.8513,
+            "min": 0.8416,
+            "max": 0.8665
+          },
+          "f1_20to1": {
+            "mean": 0.9157,
+            "min": 0.8984,
+            "max": 0.9279
+          },
+          "accuracy_20to1": {
+            "mean": 0.9913,
+            "min": 0.9897,
+            "max": 0.9926
+          }
+        },
+        "conformal_5pct": {
+          "false_alarms": {
+            "mean": 265.4,
+            "min": 256.0,
+            "max": 279.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0454,
+            "min": 0.0438,
+            "max": 0.0477
+          },
+          "caught": {
+            "mean": 14366.4,
+            "min": 14364.0,
+            "max": 14367.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "min": 0.9998,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.5243,
+            "min": 0.5117,
+            "max": 0.5331
+          },
+          "f1_20to1": {
+            "mean": 0.6879,
+            "min": 0.677,
+            "max": 0.6955
+          },
+          "accuracy_20to1": {
+            "mean": 0.9568,
+            "min": 0.9546,
+            "max": 0.9583
+          }
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": {
+              "mean": 0.9915,
+              "min": 0.9639,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Ransomware-Conti": {
+            "recall": {
+              "mean": 0.9899,
+              "min": 0.9576,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 991.0,
+              "min": 991.0,
+              "max": 991.0
+            }
+          },
+          "Ransomware-Maze": {
+            "recall": {
+              "mean": 0.9936,
+              "min": 0.9691,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 874.0,
+              "min": 874.0,
+              "max": 874.0
+            }
+          },
+          "Ransomware-Pysa": {
+            "recall": {
+              "mean": 0.9942,
+              "min": 0.9712,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 832.0,
+              "min": 832.0,
+              "max": 832.0
+            }
+          },
+          "Ransomware-Shade": {
+            "recall": {
+              "mean": 0.9922,
+              "min": 0.963,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1053.0,
+              "min": 1053.0,
+              "max": 1053.0
+            }
+          },
+          "Spyware-180solutions": {
+            "recall": {
+              "mean": 0.9935,
+              "min": 0.9745,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 979.0,
+              "min": 979.0,
+              "max": 979.0
+            }
+          },
+          "Spyware-CWS": {
+            "recall": {
+              "mean": 0.9937,
+              "min": 0.9722,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Spyware-Gator": {
+            "recall": {
+              "mean": 0.9793,
+              "min": 0.9421,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 968.0,
+              "min": 968.0,
+              "max": 968.0
+            }
+          },
+          "Spyware-TIBS": {
+            "recall": {
+              "mean": 0.9924,
+              "min": 0.9729,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 628.0,
+              "min": 628.0,
+              "max": 628.0
+            }
+          },
+          "Spyware-Transponder": {
+            "recall": {
+              "mean": 0.9909,
+              "min": 0.9656,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1076.0,
+              "min": 1076.0,
+              "max": 1076.0
+            }
+          },
+          "Trojan-Emotet": {
+            "recall": {
+              "mean": 0.9953,
+              "min": 0.9764,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 975.0,
+              "min": 975.0,
+              "max": 975.0
+            }
+          },
+          "Trojan-Reconyc": {
+            "recall": {
+              "mean": 0.9892,
+              "min": 0.9474,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 760.0,
+              "min": 760.0,
+              "max": 760.0
+            }
+          },
+          "Trojan-Refroso": {
+            "recall": {
+              "mean": 0.9933,
+              "min": 0.9685,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Trojan-Scar": {
+            "recall": {
+              "mean": 0.9815,
+              "min": 0.9103,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1059.0,
+              "min": 1059.0,
+              "max": 1059.0
+            }
+          },
+          "Trojan-Zeus": {
+            "recall": {
+              "mean": 0.9917,
+              "min": 0.9604,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 935.0,
+              "min": 935.0,
+              "max": 935.0
+            }
+          }
+        }
+      },
+      "paper_malware": {
+        "roc_auc": {
+          "mean": 0.9985,
+          "min": 0.9977,
+          "max": 0.9993
+        },
+        "pr_auc_20to1": {
+          "mean": 0.9565,
+          "min": 0.9363,
+          "max": 0.9733
+        },
+        "paper_mean_plus_3std": {
+          "false_alarms": {
+            "mean": 8.2,
+            "min": 2.0,
+            "max": 24.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0014,
+            "min": 0.0003,
+            "max": 0.0041
+          },
+          "caught": {
+            "mean": 891.4,
+            "min": 349.0,
+            "max": 1411.0
+          },
+          "recall": {
+            "mean": 0.6089,
+            "min": 0.2384,
+            "max": 0.9638
+          },
+          "precision_20to1": {
+            "mean": 0.9613,
+            "min": 0.9215,
+            "max": 0.9788
+          },
+          "f1_20to1": {
+            "mean": 0.7025,
+            "min": 0.3818,
+            "max": 0.9422
+          },
+          "accuracy_20to1": {
+            "mean": 0.98,
+            "min": 0.9632,
+            "max": 0.9944
+          }
+        },
+        "train_99th_percentile": {
+          "false_alarms": {
+            "mean": 63.6,
+            "min": 59.0,
+            "max": 68.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0109,
+            "min": 0.0101,
+            "max": 0.0116
+          },
+          "caught": {
+            "mean": 1458.6,
+            "min": 1438.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 0.9963,
+            "min": 0.9822,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.8208,
+            "min": 0.8085,
+            "max": 0.832
+          },
+          "f1_20to1": {
+            "mean": 0.9001,
+            "min": 0.887,
+            "max": 0.908
+          },
+          "accuracy_20to1": {
+            "mean": 0.9895,
+            "min": 0.9881,
+            "max": 0.9904
+          }
+        },
+        "conformal_1pct": {
+          "false_alarms": {
+            "mean": 50.6,
+            "min": 45.0,
+            "max": 55.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0087,
+            "min": 0.0077,
+            "max": 0.0094
+          },
+          "caught": {
+            "mean": 1450.6,
+            "min": 1402.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 0.9908,
+            "min": 0.9577,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.8513,
+            "min": 0.8417,
+            "max": 0.8666
+          },
+          "f1_20to1": {
+            "mean": 0.9157,
+            "min": 0.8969,
+            "max": 0.9285
+          },
+          "accuracy_20to1": {
+            "mean": 0.9913,
+            "min": 0.9895,
+            "max": 0.9927
+          }
+        },
+        "conformal_5pct": {
+          "false_alarms": {
+            "mean": 265.4,
+            "min": 256.0,
+            "max": 279.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0454,
+            "min": 0.0438,
+            "max": 0.0477
+          },
+          "caught": {
+            "mean": 1464.0,
+            "min": 1464.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.5243,
+            "min": 0.5117,
+            "max": 0.5331
+          },
+          "f1_20to1": {
+            "mean": 0.6879,
+            "min": 0.677,
+            "max": 0.6955
+          },
+          "accuracy_20to1": {
+            "mean": 0.9568,
+            "min": 0.9546,
+            "max": 0.9583
+          }
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": {
+              "mean": 0.9897,
+              "min": 0.9484,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 310.0,
+              "min": 310.0,
+              "max": 310.0
+            }
+          },
+          "Ransomware-Conti": {
+            "recall": {
+              "mean": 0.9912,
+              "min": 0.9601,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1154.0,
+              "min": 1154.0,
+              "max": 1154.0
+            }
+          }
+        }
+      },
+      "seconds": {
+        "mean": 72.6,
+        "min": 48.8,
+        "max": 88.0
+      }
+    },
+    "isolation_forest": {
+      "test": {
+        "roc_auc": {
+          "mean": 0.9633,
+          "min": 0.9579,
+          "max": 0.9697
+        },
+        "pr_auc_20to1": {
+          "mean": 0.3862,
+          "min": 0.3607,
+          "max": 0.4387
+        },
+        "paper_mean_plus_3std": {
+          "false_alarms": {
+            "mean": 42.0,
+            "min": 27.0,
+            "max": 49.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0072,
+            "min": 0.0046,
+            "max": 0.0084
+          },
+          "caught": {
+            "mean": 907.4,
+            "min": 749.0,
+            "max": 1231.0
+          },
+          "recall": {
+            "mean": 0.0632,
+            "min": 0.0521,
+            "max": 0.0857
+          },
+          "precision_20to1": {
+            "mean": 0.3078,
+            "min": 0.2449,
+            "max": 0.3608
+          },
+          "f1_20to1": {
+            "mean": 0.1043,
+            "min": 0.086,
+            "max": 0.1382
+          },
+          "accuracy_20to1": {
+            "mean": 0.9485,
+            "min": 0.9472,
+            "max": 0.9505
+          }
+        },
+        "train_99th_percentile": {
+          "false_alarms": {
+            "mean": 57.2,
+            "min": 54.0,
+            "max": 60.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0098,
+            "min": 0.0092,
+            "max": 0.0103
+          },
+          "caught": {
+            "mean": 1264.8,
+            "min": 843.0,
+            "max": 2129.0
+          },
+          "recall": {
+            "mean": 0.088,
+            "min": 0.0587,
+            "max": 0.1482
+          },
+          "precision_20to1": {
+            "mean": 0.3027,
+            "min": 0.2313,
+            "max": 0.4276
+          },
+          "f1_20to1": {
+            "mean": 0.136,
+            "min": 0.0936,
+            "max": 0.2201
+          },
+          "accuracy_20to1": {
+            "mean": 0.9473,
+            "min": 0.9459,
+            "max": 0.95
+          }
+        },
+        "conformal_1pct": {
+          "false_alarms": {
+            "mean": 62.4,
+            "min": 62.0,
+            "max": 63.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0107,
+            "min": 0.0106,
+            "max": 0.0108
+          },
+          "caught": {
+            "mean": 1399.2,
+            "min": 934.0,
+            "max": 2352.0
+          },
+          "recall": {
+            "mean": 0.0974,
+            "min": 0.065,
+            "max": 0.1637
+          },
+          "precision_20to1": {
+            "mean": 0.3054,
+            "min": 0.2318,
+            "max": 0.4356
+          },
+          "f1_20to1": {
+            "mean": 0.1473,
+            "min": 0.1015,
+            "max": 0.238
+          },
+          "accuracy_20to1": {
+            "mean": 0.9469,
+            "min": 0.9452,
+            "max": 0.9501
+          }
+        },
+        "conformal_5pct": {
+          "false_alarms": {
+            "mean": 276.4,
+            "min": 263.0,
+            "max": 286.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0473,
+            "min": 0.045,
+            "max": 0.0489
+          },
+          "caught": {
+            "mean": 11073.2,
+            "min": 8723.0,
+            "max": 12620.0
+          },
+          "recall": {
+            "mean": 0.7707,
+            "min": 0.6072,
+            "max": 0.8784
+          },
+          "precision_20to1": {
+            "mean": 0.4471,
+            "min": 0.388,
+            "max": 0.4745
+          },
+          "f1_20to1": {
+            "mean": 0.5654,
+            "min": 0.4734,
+            "max": 0.615
+          },
+          "accuracy_20to1": {
+            "mean": 0.9441,
+            "min": 0.9357,
+            "max": 0.948
+          }
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": {
+              "mean": 0.1601,
+              "min": 0.101,
+              "max": 0.2243
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Ransomware-Conti": {
+            "recall": {
+              "mean": 0.0561,
+              "min": 0.0353,
+              "max": 0.114
+            },
+            "n": {
+              "mean": 991.0,
+              "min": 991.0,
+              "max": 991.0
+            }
+          },
+          "Ransomware-Maze": {
+            "recall": {
+              "mean": 0.0924,
+              "min": 0.0664,
+              "max": 0.1533
+            },
+            "n": {
+              "mean": 874.0,
+              "min": 874.0,
+              "max": 874.0
+            }
+          },
+          "Ransomware-Pysa": {
+            "recall": {
+              "mean": 0.17,
+              "min": 0.0974,
+              "max": 0.2392
+            },
+            "n": {
+              "mean": 832.0,
+              "min": 832.0,
+              "max": 832.0
+            }
+          },
+          "Ransomware-Shade": {
+            "recall": {
+              "mean": 0.0619,
+              "min": 0.0266,
+              "max": 0.132
+            },
+            "n": {
+              "mean": 1053.0,
+              "min": 1053.0,
+              "max": 1053.0
+            }
+          },
+          "Spyware-180solutions": {
+            "recall": {
+              "mean": 0.0787,
+              "min": 0.0582,
+              "max": 0.141
+            },
+            "n": {
+              "mean": 979.0,
+              "min": 979.0,
+              "max": 979.0
+            }
+          },
+          "Spyware-CWS": {
+            "recall": {
+              "mean": 0.1353,
+              "min": 0.0816,
+              "max": 0.1956
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Spyware-Gator": {
+            "recall": {
+              "mean": 0.0374,
+              "min": 0.0155,
+              "max": 0.0981
+            },
+            "n": {
+              "mean": 968.0,
+              "min": 968.0,
+              "max": 968.0
+            }
+          },
+          "Spyware-TIBS": {
+            "recall": {
+              "mean": 0.3271,
+              "min": 0.2532,
+              "max": 0.457
+            },
+            "n": {
+              "mean": 628.0,
+              "min": 628.0,
+              "max": 628.0
+            }
+          },
+          "Spyware-Transponder": {
+            "recall": {
+              "mean": 0.2033,
+              "min": 0.1496,
+              "max": 0.2704
+            },
+            "n": {
+              "mean": 1076.0,
+              "min": 1076.0,
+              "max": 1076.0
+            }
+          },
+          "Trojan-Emotet": {
+            "recall": {
+              "mean": 0.0482,
+              "min": 0.0226,
+              "max": 0.1118
+            },
+            "n": {
+              "mean": 975.0,
+              "min": 975.0,
+              "max": 975.0
+            }
+          },
+          "Trojan-Reconyc": {
+            "recall": {
+              "mean": 0.0266,
+              "min": 0.0105,
+              "max": 0.0684
+            },
+            "n": {
+              "mean": 760.0,
+              "min": 760.0,
+              "max": 760.0
+            }
+          },
+          "Trojan-Refroso": {
+            "recall": {
+              "mean": 0.0424,
+              "min": 0.0167,
+              "max": 0.1223
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Trojan-Scar": {
+            "recall": {
+              "mean": 0.0338,
+              "min": 0.0161,
+              "max": 0.0897
+            },
+            "n": {
+              "mean": 1059.0,
+              "min": 1059.0,
+              "max": 1059.0
+            }
+          },
+          "Trojan-Zeus": {
+            "recall": {
+              "mean": 0.0548,
+              "min": 0.0257,
+              "max": 0.1316
+            },
+            "n": {
+              "mean": 935.0,
+              "min": 935.0,
+              "max": 935.0
+            }
+          }
+        }
+      },
+      "paper_malware": {
+        "roc_auc": {
+          "mean": 0.9625,
+          "min": 0.9554,
+          "max": 0.9691
+        },
+        "pr_auc_20to1": {
+          "mean": 0.3731,
+          "min": 0.3411,
+          "max": 0.424
+        },
+        "paper_mean_plus_3std": {
+          "false_alarms": {
+            "mean": 42.0,
+            "min": 27.0,
+            "max": 49.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0072,
+            "min": 0.0046,
+            "max": 0.0084
+          },
+          "caught": {
+            "mean": 62.6,
+            "min": 46.0,
+            "max": 88.0
+          },
+          "recall": {
+            "mean": 0.0428,
+            "min": 0.0314,
+            "max": 0.0601
+          },
+          "precision_20to1": {
+            "mean": 0.2289,
+            "min": 0.1694,
+            "max": 0.2808
+          },
+          "f1_20to1": {
+            "mean": 0.0717,
+            "min": 0.0549,
+            "max": 0.099
+          },
+          "accuracy_20to1": {
+            "mean": 0.9476,
+            "min": 0.9463,
+            "max": 0.9495
+          }
+        },
+        "train_99th_percentile": {
+          "false_alarms": {
+            "mean": 57.2,
+            "min": 54.0,
+            "max": 60.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0098,
+            "min": 0.0092,
+            "max": 0.0103
+          },
+          "caught": {
+            "mean": 97.2,
+            "min": 60.0,
+            "max": 171.0
+          },
+          "recall": {
+            "mean": 0.0664,
+            "min": 0.041,
+            "max": 0.1168
+          },
+          "precision_20to1": {
+            "mean": 0.2466,
+            "min": 0.1737,
+            "max": 0.3706
+          },
+          "f1_20to1": {
+            "mean": 0.1044,
+            "min": 0.0663,
+            "max": 0.1776
+          },
+          "accuracy_20to1": {
+            "mean": 0.9462,
+            "min": 0.945,
+            "max": 0.9485
+          }
+        },
+        "conformal_1pct": {
+          "false_alarms": {
+            "mean": 62.4,
+            "min": 62.0,
+            "max": 63.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0107,
+            "min": 0.0106,
+            "max": 0.0108
+          },
+          "caught": {
+            "mean": 111.0,
+            "min": 66.0,
+            "max": 194.0
+          },
+          "recall": {
+            "mean": 0.0758,
+            "min": 0.0451,
+            "max": 0.1325
+          },
+          "precision_20to1": {
+            "mean": 0.255,
+            "min": 0.173,
+            "max": 0.3846
+          },
+          "f1_20to1": {
+            "mean": 0.1166,
+            "min": 0.0715,
+            "max": 0.1971
+          },
+          "accuracy_20to1": {
+            "mean": 0.9458,
+            "min": 0.9443,
+            "max": 0.9486
+          }
+        },
+        "conformal_5pct": {
+          "false_alarms": {
+            "mean": 276.4,
+            "min": 263.0,
+            "max": 286.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0473,
+            "min": 0.045,
+            "max": 0.0489
+          },
+          "caught": {
+            "mean": 1128.8,
+            "min": 814.0,
+            "max": 1308.0
+          },
+          "recall": {
+            "mean": 0.771,
+            "min": 0.556,
+            "max": 0.8934
+          },
+          "precision_20to1": {
+            "mean": 0.446,
+            "min": 0.3673,
+            "max": 0.485
+          },
+          "f1_20to1": {
+            "mean": 0.5643,
+            "min": 0.4424,
+            "max": 0.6269
+          },
+          "accuracy_20to1": {
+            "mean": 0.9441,
+            "min": 0.9333,
+            "max": 0.9498
+          }
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": {
+              "mean": 0.1439,
+              "min": 0.0839,
+              "max": 0.229
+            },
+            "n": {
+              "mean": 310.0,
+              "min": 310.0,
+              "max": 310.0
+            }
+          },
+          "Ransomware-Conti": {
+            "recall": {
+              "mean": 0.0575,
+              "min": 0.0347,
+              "max": 0.1187
+            },
+            "n": {
+              "mean": 1154.0,
+              "min": 1154.0,
+              "max": 1154.0
+            }
+          }
+        }
+      },
+      "seconds": {
+        "mean": 0.58,
+        "min": 0.5,
+        "max": 0.8
+      }
+    },
+    "vae": {
+      "test": {
+        "roc_auc": {
+          "mean": 0.9989,
+          "min": 0.9984,
+          "max": 0.9992
+        },
+        "pr_auc_20to1": {
+          "mean": 0.9666,
+          "min": 0.9546,
+          "max": 0.9768
+        },
+        "paper_mean_plus_3std": {
+          "false_alarms": {
+            "mean": 45.2,
+            "min": 38.0,
+            "max": 55.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0077,
+            "min": 0.0065,
+            "max": 0.0094
+          },
+          "caught": {
+            "mean": 14232.6,
+            "min": 14143.0,
+            "max": 14286.0
+          },
+          "recall": {
+            "mean": 0.9906,
+            "min": 0.9844,
+            "max": 0.9944
+          },
+          "precision_20to1": {
+            "mean": 0.8654,
+            "min": 0.8408,
+            "max": 0.8834
+          },
+          "f1_20to1": {
+            "mean": 0.9237,
+            "min": 0.9108,
+            "max": 0.9332
+          },
+          "accuracy_20to1": {
+            "mean": 0.9922,
+            "min": 0.9907,
+            "max": 0.9932
+          }
+        },
+        "train_99th_percentile": {
+          "false_alarms": {
+            "mean": 61.8,
+            "min": 54.0,
+            "max": 66.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0106,
+            "min": 0.0092,
+            "max": 0.0113
+          },
+          "caught": {
+            "mean": 14305.4,
+            "min": 14288.0,
+            "max": 14330.0
+          },
+          "recall": {
+            "mean": 0.9957,
+            "min": 0.9945,
+            "max": 0.9974
+          },
+          "precision_20to1": {
+            "mean": 0.825,
+            "min": 0.815,
+            "max": 0.8436
+          },
+          "f1_20to1": {
+            "mean": 0.9023,
+            "min": 0.8958,
+            "max": 0.9138
+          },
+          "accuracy_20to1": {
+            "mean": 0.9897,
+            "min": 0.989,
+            "max": 0.991
+          }
+        },
+        "conformal_1pct": {
+          "false_alarms": {
+            "mean": 46.4,
+            "min": 42.0,
+            "max": 51.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0079,
+            "min": 0.0072,
+            "max": 0.0087
+          },
+          "caught": {
+            "mean": 14254.0,
+            "min": 14202.0,
+            "max": 14322.0
+          },
+          "recall": {
+            "mean": 0.9921,
+            "min": 0.9885,
+            "max": 0.9969
+          },
+          "precision_20to1": {
+            "mean": 0.8622,
+            "min": 0.8511,
+            "max": 0.8734
+          },
+          "f1_20to1": {
+            "mean": 0.9226,
+            "min": 0.9182,
+            "max": 0.9284
+          },
+          "accuracy_20to1": {
+            "mean": 0.9921,
+            "min": 0.9915,
+            "max": 0.9927
+          }
+        },
+        "conformal_5pct": {
+          "false_alarms": {
+            "mean": 254.8,
+            "min": 247.0,
+            "max": 266.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0436,
+            "min": 0.0422,
+            "max": 0.0455
+          },
+          "caught": {
+            "mean": 14367.0,
+            "min": 14367.0,
+            "max": 14367.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.5344,
+            "min": 0.5236,
+            "max": 0.542
+          },
+          "f1_20to1": {
+            "mean": 0.6965,
+            "min": 0.6873,
+            "max": 0.703
+          },
+          "accuracy_20to1": {
+            "mean": 0.9585,
+            "min": 0.9567,
+            "max": 0.9598
+          }
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Ransomware-Conti": {
+            "recall": {
+              "mean": 0.9952,
+              "min": 0.9929,
+              "max": 0.997
+            },
+            "n": {
+              "mean": 991.0,
+              "min": 991.0,
+              "max": 991.0
+            }
+          },
+          "Ransomware-Maze": {
+            "recall": {
+              "mean": 0.9998,
+              "min": 0.9989,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 874.0,
+              "min": 874.0,
+              "max": 874.0
+            }
+          },
+          "Ransomware-Pysa": {
+            "recall": {
+              "mean": 0.9986,
+              "min": 0.9976,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 832.0,
+              "min": 832.0,
+              "max": 832.0
+            }
+          },
+          "Ransomware-Shade": {
+            "recall": {
+              "mean": 0.9981,
+              "min": 0.9943,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1053.0,
+              "min": 1053.0,
+              "max": 1053.0
+            }
+          },
+          "Spyware-180solutions": {
+            "recall": {
+              "mean": 0.9978,
+              "min": 0.9928,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 979.0,
+              "min": 979.0,
+              "max": 979.0
+            }
+          },
+          "Spyware-CWS": {
+            "recall": {
+              "mean": 0.9996,
+              "min": 0.9981,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Spyware-Gator": {
+            "recall": {
+              "mean": 0.9919,
+              "min": 0.9907,
+              "max": 0.9948
+            },
+            "n": {
+              "mean": 968.0,
+              "min": 968.0,
+              "max": 968.0
+            }
+          },
+          "Spyware-TIBS": {
+            "recall": {
+              "mean": 0.8742,
+              "min": 0.8264,
+              "max": 0.9634
+            },
+            "n": {
+              "mean": 628.0,
+              "min": 628.0,
+              "max": 628.0
+            }
+          },
+          "Spyware-Transponder": {
+            "recall": {
+              "mean": 0.9939,
+              "min": 0.9907,
+              "max": 0.9963
+            },
+            "n": {
+              "mean": 1076.0,
+              "min": 1076.0,
+              "max": 1076.0
+            }
+          },
+          "Trojan-Emotet": {
+            "recall": {
+              "mean": 0.9961,
+              "min": 0.9938,
+              "max": 0.999
+            },
+            "n": {
+              "mean": 975.0,
+              "min": 975.0,
+              "max": 975.0
+            }
+          },
+          "Trojan-Reconyc": {
+            "recall": {
+              "mean": 0.9982,
+              "min": 0.9961,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 760.0,
+              "min": 760.0,
+              "max": 760.0
+            }
+          },
+          "Trojan-Refroso": {
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1079.0,
+              "min": 1079.0,
+              "max": 1079.0
+            }
+          },
+          "Trojan-Scar": {
+            "recall": {
+              "mean": 0.997,
+              "min": 0.9887,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1059.0,
+              "min": 1059.0,
+              "max": 1059.0
+            }
+          },
+          "Trojan-Zeus": {
+            "recall": {
+              "mean": 0.9996,
+              "min": 0.9989,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 935.0,
+              "min": 935.0,
+              "max": 935.0
+            }
+          }
+        }
+      },
+      "paper_malware": {
+        "roc_auc": {
+          "mean": 0.999,
+          "min": 0.9986,
+          "max": 0.9994
+        },
+        "pr_auc_20to1": {
+          "mean": 0.9673,
+          "min": 0.9546,
+          "max": 0.98
+        },
+        "paper_mean_plus_3std": {
+          "false_alarms": {
+            "mean": 45.2,
+            "min": 38.0,
+            "max": 55.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0077,
+            "min": 0.0065,
+            "max": 0.0094
+          },
+          "caught": {
+            "mean": 1462.6,
+            "min": 1459.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 0.999,
+            "min": 0.9966,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.8664,
+            "min": 0.8417,
+            "max": 0.8846
+          },
+          "f1_20to1": {
+            "mean": 0.9279,
+            "min": 0.914,
+            "max": 0.9373
+          },
+          "accuracy_20to1": {
+            "mean": 0.9926,
+            "min": 0.991,
+            "max": 0.9936
+          }
+        },
+        "train_99th_percentile": {
+          "false_alarms": {
+            "mean": 61.8,
+            "min": 54.0,
+            "max": 66.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0106,
+            "min": 0.0092,
+            "max": 0.0113
+          },
+          "caught": {
+            "mean": 1464.0,
+            "min": 1464.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.8256,
+            "min": 0.8158,
+            "max": 0.8441
+          },
+          "f1_20to1": {
+            "mean": 0.9044,
+            "min": 0.8986,
+            "max": 0.9155
+          },
+          "accuracy_20to1": {
+            "mean": 0.9899,
+            "min": 0.9892,
+            "max": 0.9912
+          }
+        },
+        "conformal_1pct": {
+          "false_alarms": {
+            "mean": 46.4,
+            "min": 42.0,
+            "max": 51.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0079,
+            "min": 0.0072,
+            "max": 0.0087
+          },
+          "caught": {
+            "mean": 1463.6,
+            "min": 1462.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 0.9997,
+            "min": 0.9986,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.8631,
+            "min": 0.8515,
+            "max": 0.8744
+          },
+          "f1_20to1": {
+            "mean": 0.9264,
+            "min": 0.9198,
+            "max": 0.933
+          },
+          "accuracy_20to1": {
+            "mean": 0.9924,
+            "min": 0.9917,
+            "max": 0.9932
+          }
+        },
+        "conformal_5pct": {
+          "false_alarms": {
+            "mean": 254.8,
+            "min": 247.0,
+            "max": 266.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0436,
+            "min": 0.0422,
+            "max": 0.0455
+          },
+          "caught": {
+            "mean": 1464.0,
+            "min": 1464.0,
+            "max": 1464.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_20to1": {
+            "mean": 0.5344,
+            "min": 0.5236,
+            "max": 0.542
+          },
+          "f1_20to1": {
+            "mean": 0.6965,
+            "min": 0.6873,
+            "max": 0.703
+          },
+          "accuracy_20to1": {
+            "mean": 0.9585,
+            "min": 0.9567,
+            "max": 0.9598
+          }
+        },
+        "recall_by_family_conformal_1pct": {
+          "Ransomware-Ako": {
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 310.0,
+              "min": 310.0,
+              "max": 310.0
+            }
+          },
+          "Ransomware-Conti": {
+            "recall": {
+              "mean": 0.9997,
+              "min": 0.9983,
+              "max": 1.0
+            },
+            "n": {
+              "mean": 1154.0,
+              "min": 1154.0,
+              "max": 1154.0
+            }
+          }
+        }
+      },
+      "seconds": {
+        "mean": 33.84,
+        "min": 31.3,
+        "max": 38.1
+      }
+    }
+  }
+}
